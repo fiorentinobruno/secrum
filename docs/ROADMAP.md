@@ -1,36 +1,36 @@
-# Roadmap de férias: backend + IA
+# Vacation roadmap: backend + AI
 
-**Período:** 14/12/2026 a 07/03/2027 (12 semanas)
+**Period:** 2026-12-14 to 2027-03-07 (12 weeks)
 
-**Meta:** 15h por semana (2h por dia útil e 5h no fim de semana, com um dia do fim de semana livre). **Mínimo:** 10h. Cumprir o mínimo conta como semana cumprida.
+**Goal:** 15h per week (2h per weekday and 5h on the weekend, with one weekend day free). **Minimum:** 10h. Hitting the minimum counts as a completed week.
 
-**Sucesso em março:** escrever sem IA um serviço FastAPI com autenticação, PostgreSQL, testes e Docker, e explicar cada etapa de um pipeline de RAG.
+**Success in March:** write, without AI, a FastAPI service with authentication, PostgreSQL, tests and Docker, and explain every stage of a RAG pipeline.
 
-## Fases
+## Phases
 
-| Fase | Quando | O que aprender | Pronto quando você, sem IA |
+| Phase | When | What to learn | Done when you, without AI |
 |---|---|---|---|
-| 1. Base | 14/12 a 03/01 | Python (tipos e async), HTTP e REST, FastAPI do zero, SQL (joins, índices, `EXPLAIN`, transações e isolamento), SQLAlchemy | escreve um CRUD com duas tabelas relacionadas |
-| 2. Serviço completo | 04/01 a 17/01 | Autenticação, pytest, Docker e Compose, logs, erros, concorrência (processos, threads, event loop), prévia de API de LLM | sobe o serviço com Docker, com login e testes |
-| 3. Microsserviços | 18/01 a 31/01 | Redis, filas e workers, repetição e idempotência, comunicação entre serviços, falhas (timeouts, serviço fora do ar, mensagem duplicada), banco não relacional | tira uma tarefa lenta da API e a processa num worker |
-| 4. IA no backend | 01/02 a 21/02 | Chamada de ferramentas, embeddings, busca vetorial, RAG, avaliação das respostas, MCP | explica e monta cada etapa de um RAG |
-| 5. Node e TypeScript | 22/02 a 07/03 | TypeScript, assincronismo, uma API em Node revendo os conceitos anteriores | refaz em Node um serviço pequeno que fez em Python |
+| 1. Base | Dec 14 to Jan 3 | Python (types and async), HTTP and REST, FastAPI from scratch, SQL (joins, indexes, `EXPLAIN`, transactions and isolation), SQLAlchemy | write a CRUD with two related tables |
+| 2. Complete service | Jan 4 to Jan 17 | Authentication, pytest, Docker and Compose, logs, errors, concurrency (processes, threads, event loop), a first look at an LLM API | bring the service up with Docker, with login and tests |
+| 3. Microservices | Jan 18 to Jan 31 | Redis, queues and workers, retries and idempotency, communication between services, failures (timeouts, service down, duplicate message), non-relational database | move a slow task out of the API and process it in a worker |
+| 4. AI in the backend | Feb 1 to Feb 21 | Tool calling, embeddings, vector search, RAG, evaluating answers, MCP | explain and build each stage of a RAG |
+| 5. Node and TypeScript | Feb 22 to Mar 7 | TypeScript, asynchrony, an API in Node revisiting the earlier concepts | redo in Node a small service built in Python |
 
-## Como estudar
+## How to study
 
-- Nos projetos de aprendizado, você escreve o código. O Claude explica, propõe exercícios e revisa.
-- Projetos de entrega (um dashboard, por exemplo), em que o Claude pode codar quase tudo, não contam nas horas.
+- In learning projects, you write the code. Claude explains, proposes exercises and reviews.
+- Delivery projects (a dashboard, for example), where Claude can code almost everything, do not count toward the hours.
 
-## Projetos
+## Projects
 
-- Tema: agente de faculdade, descrito em [PROJETO.md](PROJETO.md).
-- Um único backend que cresce da fase 1 à 4 (CRUD, login e Docker, worker, IA). Na fase 5 entra o bot no celular, em Node.
+- Theme: college agent, described in [PROJECT.md](PROJECT.md).
+- A single backend that grows from phase 1 to 4 (CRUD, login and Docker, worker, AI). In phase 5 the phone bot comes in, in Node.
 
-## Ajustes
+## Adjustments
 
-- A fase 1 pega Natal e Ano Novo.
-- Se algo atrasar, encurte a fase 5 em vez de pular a base. Se as tarefas no estágio forem em Node, Node sobe para a fase 2 e deixa de ser a folga.
+- Phase 1 covers Christmas and New Year.
+- If something slips, shorten phase 5 instead of skipping the base. If the internship tasks are in Node, Node moves up to phase 2 and stops being the slack.
 
-## Depois das férias
+## After the vacation
 
-Algoritmos para entrevistas, nuvem e system design a fundo.
+Interview algorithms, cloud and an in-depth look at system design.

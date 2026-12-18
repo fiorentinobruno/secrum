@@ -1,16 +1,19 @@
-# Links e documentação
+# Links and documentation
 
-Vault de links importantes, organizado por assunto.
+Vault of important links, organized by topic.
 
 ## uv
 
-- [uv: Working on projects](https://docs.astral.sh/uv/guides/projects/) (EN): `uv init`, `uv add` e `uv run`.
+- [uv: Working on projects](https://docs.astral.sh/uv/guides/projects/): `uv init`, `uv add` and `uv run`.
 
-## FastAPI e Uvicorn
+## Python
 
-- [FastAPI: Primeiros Passos](https://fastapi.tiangolo.com/pt/tutorial/first-steps/) (PT): o primeiro `GET` e a tela `/docs`.
-- [FastAPI: Corpo da Requisição](https://fastapi.tiangolo.com/pt/tutorial/body/) (PT): modelo Pydantic para receber um `POST`.
+- [FastAPI: Python Types Intro](https://fastapi.tiangolo.com/python-types/): `str`, `int`, `float`, lists and optional fields.
 
-- [FastAPI: Servidores ASGI](https://fastapi.tiangolo.com/pt/deployment/manually/#asgi-servers) (PT): o que é um servidor ASGI. Começar por aqui.
-- [FastAPI: Execute o Programa Servidor](https://fastapi.tiangolo.com/pt/deployment/manually/#run-the-server-program) (PT): como rodar com o Uvicorn e o que significa `main:app`.
-- [Uvicorn: Quickstart](https://uvicorn.dev/#quickstart) (EN): um app ASGI sem FastAPI, para ver o que o framework faz por você.
+## FastAPI and Uvicorn
+
+- [FastAPI: First Steps](https://fastapi.tiangolo.com/tutorial/first-steps/): the first `GET` and the `/docs` page.
+- [FastAPI: Request Body](https://fastapi.tiangolo.com/tutorial/body/): Pydantic model to receive a `POST`.
+- [FastAPI: ASGI Servers](https://fastapi.tiangolo.com/deployment/manually/#asgi-servers): what an ASGI server is. Start here.
+- [FastAPI: Run the Server Program](https://fastapi.tiangolo.com/deployment/manually/#run-the-server-program): how to run with Uvicorn and what `main:app` means.
+- [Uvicorn: Quickstart](https://uvicorn.dev/#quickstart): an ASGI app without FastAPI, to see what the framework does for you.
