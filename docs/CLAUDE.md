@@ -18,10 +18,15 @@ Bruno's learning project: a college agent (backend + AI). Chat with Bruno in Por
 - Commits follow Conventional Commits, short and organized: `feat: add health route`, `fix: ...`, `docs: ...`. One subject per commit, a single line, no body.
 - Only commit when Bruno asks.
 - Never push or merge. That is always Bruno's.
+- One short-lived branch per feature, named `type/topic` (e.g. `feat/subjects`). Inside it, one commit per step that makes sense alone and leaves the code working. Docs that belong to a feature go in its branch; small standalone docs changes go straight to the main branch; large independent docs work gets a `docs/topic` branch. Docs changes do not need to be split by subject: one `docs:` commit per work session is fine. Details in `DECISIONS.md`.
 
 ## Links
 
 `LINKS.md` is the vault of links and documentation. When you point to an important link, or when Bruno asks you to save one, record it there, under the right topic.
+
+## Stuck
+
+`STUCK.md` is a short log of where Bruno got stuck, why, and what to remember, for a quick re-read. Only add topics Bruno says are important; do not log every small doubt. Ask him which ones count when a task ends. Each topic gets a short entry: stuck, why, remember, and a docs link when there is one. Keep it brief. So far: the `id_subj` and model classes (inheritance), and `subjects` as a dict for sequential ids.
 
 ## Decisions
 
@@ -30,7 +35,9 @@ Bruno's learning project: a college agent (backend + AI). Chat with Bruno in Por
 ## Where we are
 
 - Current phase: 1 (Base), from 2026-12-14 to 2027-01-03.
-- Next step: day 1, described in `PROJECT.md`.
+- Day 1 is extended to the whole subjects CRUD. Done so far (not yet committed): `GET /health`, `POST /subjects`, `GET /subjects`. Next: `GET /subjects/{id_subj}`, update and `DELETE`.
+- Day 2: the whole activities CRUD. More activity endpoints stay open for later.
+- Plan described in `PROJECT.md`.
 
 Update this section when the phase or the next step changes.
 

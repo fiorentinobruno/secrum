@@ -9,6 +9,8 @@ Record of the project's important decisions, with date and reason. The most rece
 - **2026-12-14: everything goes into git, including `docs/`.** Only `.venv`, `__pycache__`, `.DS_Store` and, once they exist, secrets (`.env`) are left out. `uv.lock`, `pyproject.toml` and `.python-version` are committed so any machine builds the same environment. **Revisit** if the repository becomes public, because the study plan would go with it.
 - **2026-12-18: commits follow Conventional Commits and are short.** Format `type: verb + what changed`, in English (e.g., `feat: add health route`, `fix: ...`, `docs: ...`). One subject per commit, a single line, no body. The code is the documentation, so there is no need to go into detail.
 - **2026-12-18: pushes and merges are always Bruno's.** Claude never pushes or merges.
+- **2026-12-19: one branch per feature, small commits inside it.** Each feature gets a short-lived branch named `type/topic` (e.g. `feat/subjects`, `feat/activities`, `feat/auth`) that delivers something working end to end. Inside it, one commit per step that makes sense alone and leaves the code working (e.g. models, create route, list route), not one per big change. The merge is a normal merge, not a squash, so the small commits stay in the history. The main branch only receives features that run. Docs follow the same logic: docs that belong to a feature go in that feature's branch, in a separate `docs:` commit; small standalone docs changes (a typo, a saved link) are committed straight to the main branch; large independent docs work (e.g. a full translation) gets its own `docs/topic` branch. Relaxed on 2026-12-19: docs changes do not need to be split by subject. All the docs changes of a work session can go together in one `docs:` commit, because organizing docs history is not worth the effort.
+- **2026-12-19: day 1 is extended to the whole subjects CRUD, and day 2 is the whole activities CRUD.** More activity endpoints stay open for later. Reason: the phase 1 goal is writing a CRUD with two related tables, and finishing the subjects CRUD first gives a model to follow for activities.
 
 ## Modeling (day 1)
 
@@ -20,8 +22,9 @@ Designed on 2026-12-14. Not code yet.
 |---|---|---|
 | `id_subj` | int | no |
 | `name` | str | no |
-| `classroom_code` | str | yes |
-| `passing_grade` | float | yes |
+| `code` | str | no |
+| `classroom_code` | str | no |
+| `passing_grade` | float | no |
 | `avg_formula` | str | no |
 
 | `activity` | type | can be empty? |
@@ -33,17 +36,20 @@ Designed on 2026-12-14. Not code yet.
 | `date` | date | no |
 | `grade` | float | yes |
 | `complete` | bool | no |
-| `formula_symbol` | str | no (revisit) |
+| `formula_symbol` | str | no |
 
 - **`passing_grade`, not `final_avg`:** the old name looked like the average the student got, but the field holds the average needed to pass.
+- **`code` is the course code, required (added 2026-12-19):** at college a subject is always referred to by its code. It is not the same as `classroom_code`. Kept required for now.
 - **`avg_formula` is just text for now:** computing the average from it is left for after phase 1.
 - **`formula_symbol` links the activity to the formula:** the formula only knows symbols (`P1`, `P2`, `L`), never `name` or `id_act`. An activity with symbol `P1` is the grade of P1, and several activities with the same symbol (`L`) form a group.
 - **`name` cannot link to the formula** because it is free text meant to be read ("Problem set 3", "PS3" and "integrals set" may be the same thing).
 - **`complete` exists for the main pain point (missing activities):** a problem set with no grade may or may not have been handed in, and `grade` alone does not show that.
 
+- **2026-12-18: every activity counts toward the average.** No activity stays out of it (no practice sets), so `formula_symbol` is required and the "revisit" note is gone.
+- **2026-12-18: the server generates `id_subj` in `POST /subjects`.** The caller does not send it, and the response returns it so the front can keep it. Changed from the first choice of the same day, where the caller picked it: a new subject has no id yet, and the id the front already holds (from `GET`) is only used later, as the FK when creating an activity under that subject.
+
 ## Open questions
 
-- Should some activity be allowed to stay out of the average (a practice set)? If so, `formula_symbol` can be empty.
 - How to compute a group (`L`) with a missing grade and more than one activity? The rule will be chosen when the calculation is built.
 - Does `type` accept any text, or only exam, problem set and project? Decide when coding `activity`.
-- Who picks `id_subj` when creating a subject: the caller or the server? Decide in `POST /subjects`.
+- Update a subject with `PUT` (replaces the whole resource) or `PATCH` (changes only the fields sent)? Decide when coding the update route.
