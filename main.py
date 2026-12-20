@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from classes import SubjectIn, SubjectOut
 
 app = FastAPI()
@@ -22,3 +22,10 @@ def create_subject(subject_in: SubjectIn) -> SubjectOut:
 @app.get("/subjects")
 def read_all_subjects() -> list[SubjectOut]:
     return subjects["data"]
+
+@app.get("/subjects/{id_subj}")
+def read_subject(id_subj: int) -> SubjectOut:
+    for subject in subjects["data"]:
+        if subject.id_subj == id_subj:
+            return subject
+    raise HTTPException(status_code=404, detail="Subject id not found")
