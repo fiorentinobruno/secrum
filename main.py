@@ -31,7 +31,4 @@ def read_all_subjects() -> list[SubjectOut]:
 
 @app.get("/subjects/{id_subj}")
 def read_subject(id_subj: int) -> SubjectOut:
-    for subject in subjects["data"]:
-        if subject.id_subj == id_subj:
-            return subject
-    raise HTTPException(status_code=404, detail="Subject id not found")
+    return find_subject(id_subj, subjects["data"])
