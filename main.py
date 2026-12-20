@@ -7,6 +7,12 @@ subjects = {
     "data": []
 }
 
+def find_subject(id_subj: int, subjects_list: list[SubjectOut]) -> SubjectOut:
+    for subject in subjects_list:
+        if subject.id_subj == id_subj:
+            return subject
+    raise HTTPException(status_code=404, detail="Subject not found")
+
 
 @app.get("/health")
 def health():
