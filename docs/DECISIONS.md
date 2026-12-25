@@ -48,8 +48,12 @@ Designed on 2026-12-14. Not code yet.
 - **2026-12-18: every activity counts toward the average.** No activity stays out of it (no practice sets), so `formula_symbol` is required and the "revisit" note is gone.
 - **2026-12-18: the server generates `id_subj` in `POST /subjects`.** The caller does not send it, and the response returns it so the front can keep it. Changed from the first choice of the same day, where the caller picked it: a new subject has no id yet, and the id the front already holds (from `GET`) is only used later, as the FK when creating an activity under that subject.
 
+## API (day 1)
+
+- **2026-12-20: subjects are updated with `PATCH`.** The client sends only the fields it wants to change, and the rest stay as they are. Reason: the update should be free, without resending the whole subject, which also fits chat commands like "change the passing grade to 6". Consequence: it needs a model where every field is optional (the id is not one of them), and the route only applies the fields that were actually sent.
+- **2026-12-25: an explicit `null` in a `PATCH` is rejected with 422.** A field may be left out, but it cannot be sent as `null`, because every subject field is required to have a value. Reason: a `null` is a mistake by the client, so it should get a clear 4xx instead of a 500 from a validation error deep inside the route. The rule lives in the input model (`SubjectUpdate`), not in the route.
+
 ## Open questions
 
 - How to compute a group (`L`) with a missing grade and more than one activity? The rule will be chosen when the calculation is built.
 - Does `type` accept any text, or only exam, problem set and project? Decide when coding `activity`.
-- Update a subject with `PUT` (replaces the whole resource) or `PATCH` (changes only the fields sent)? Decide when coding the update route.

@@ -19,6 +19,6 @@ Only the topics that matter, for a quick re-read: where I got stuck, why, and wh
 - **Stuck:** I needed to keep the list of subjects and also generate ids. A tuple failed (`TypeError`), and random ids could repeat or loop forever.
 - **Why:** a tuple cannot be changed, and with random ids you have to check every existing id on each call.
 - **Remember:**
-  - `subjects = {"last_id": 0, "data": []}`: one variable, two named parts, both changeable.
+  - `subjects = {"last_id": 0, "data": {}}`: one variable, two named parts, both changeable. `data` is a dict keyed by `id_subj`, so finding, updating and deleting a subject is a lookup by key, not a loop over a list. The key must be the id value, not the word `"id_subj"`.
   - `last_id` only goes up, so ids come out in sequence and never repeat.
   - On `DELETE`, never decrease `last_id`. Otherwise the next id repeats one already used.
