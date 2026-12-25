@@ -41,3 +41,9 @@ def update_subject(id_subj: int, subject_update: SubjectUpdate):
     subject_updated = subject_original.model_copy(update=subject_to_update)
     subjects["data"][id_subj] = SubjectOut(**subject_updated.model_dump())
 
+@app.delete("/subjects/{id_subj}", status_code=204)
+def delete_subject(id_subj: int):
+    find_subject(id_subj, subjects["data"])
+    del subjects["data"][id_subj]
+
+ 
