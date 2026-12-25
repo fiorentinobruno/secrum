@@ -26,7 +26,7 @@ Bruno's learning project: a college agent (backend + AI). Chat with Bruno in Por
 
 ## Stuck
 
-`STUCK.md` is a short log of where Bruno got stuck, why, and what to remember, for a quick re-read. Only add topics Bruno says are important; do not log every small doubt. Ask him which ones count when a task ends. Each topic gets a short entry: stuck, why, remember, and a docs link when there is one. Keep it brief. So far: the `id_subj` and model classes (inheritance), and `subjects` as a dict for sequential ids.
+`STUCK.md` is a short log of where Bruno got stuck, why, and what to remember, for a quick re-read. Only add topics Bruno says are important; do not log every small doubt. Ask him which ones count when a task ends. Each topic gets a short entry: stuck, why, remember, and a docs link when there is one. Keep it brief. So far: the `id_subj` and model classes (inheritance), `subjects` as a dict for sequential ids, and a missing field versus `null` in `PATCH`.
 
 ## Decisions
 
@@ -35,8 +35,8 @@ Bruno's learning project: a college agent (backend + AI). Chat with Bruno in Por
 ## Where we are
 
 - Current phase: 1 (Base), from 2026-12-14 to 2027-01-03.
-- Day 1 is extended to the whole subjects CRUD. Done so far (not yet committed): `GET /health`, `POST /subjects`, `GET /subjects`. Next: `GET /subjects/{id_subj}`, update and `DELETE`.
-- Day 2: the whole activities CRUD. More activity endpoints stay open for later.
+- Day 1 (extended) is done: the whole subjects CRUD (`GET /health`, `POST`, `GET` list, `GET` by id, `PATCH`, `DELETE`), with subjects stored in memory in a dict keyed by `id_subj`. The branch `feat/subjects` is waiting for Bruno's push and merge.
+- Next: day 2, the whole activities CRUD on a new branch `feat/activities`, with the route tied to a subject. Open points to decide there: whether `type` accepts any text, and the route shape (e.g. `POST /subjects/{id_subj}/activities`). More activity endpoints stay open for later.
 - Plan described in `PROJECT.md`.
 
 Update this section when the phase or the next step changes.

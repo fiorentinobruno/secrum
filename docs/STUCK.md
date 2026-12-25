@@ -22,3 +22,13 @@ Only the topics that matter, for a quick re-read: where I got stuck, why, and wh
   - `subjects = {"last_id": 0, "data": {}}`: one variable, two named parts, both changeable. `data` is a dict keyed by `id_subj`, so finding, updating and deleting a subject is a lookup by key, not a loop over a list. The key must be the id value, not the word `"id_subj"`.
   - `last_id` only goes up, so ids come out in sequence and never repeat.
   - On `DELETE`, never decrease `last_id`. Otherwise the next id repeats one already used.
+
+### 3. `PATCH`: a missing field is not a `null` field
+
+- **Stuck:** `PATCH` with `{"name": null}` returned 500 instead of an error for the client.
+- **Why:** `name: str | None = None` accepts both a missing field and an explicit `null`. `exclude_unset` counts a `null` that was sent as "set", `model_copy` puts it in without validating, and the validation at the end of the route fails inside the function, which FastAPI reports as 500.
+- **Remember:**
+  - Missing (`{}`) means "do not change it". `null` is a value the client sent, and here it is a client error, so it must be a 4xx.
+  - Reject it in the input model with a `@field_validator("*")` in `SubjectUpdate`: if the value is `None`, `raise ValueError`; otherwise `return value`. It is a gatekeeper: it blocks or lets the incoming value pass, and never needs the old value.
+  - Pydantic does not validate default values, so a missing field never reaches the validator, and `{}` still works.
+- **Docs:** [Pydantic: Validators](https://docs.pydantic.dev/latest/concepts/validators/)
