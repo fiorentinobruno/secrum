@@ -1,17 +1,17 @@
 from fastapi import FastAPI, HTTPException
-from classes import SubjectIn, SubjectOut
+from classes import SubjectIn, SubjectOut, SubjectUpdate
 
 app = FastAPI()
 subjects = {
     "last_id": 0,
-    "data": []
+    "data": {}
 }
 
-def find_subject(id_subj: int, subjects_list: list[SubjectOut]) -> SubjectOut:
-    for subject in subjects_list:
-        if subject.id_subj == id_subj:
-            return subject
-    raise HTTPException(status_code=404, detail="Subject not found")
+def find_subject(id_subj: int, subjects_dict: dict[int, SubjectOut]) -> SubjectOut:
+    subject = subjects_dict.get(id_subj)
+    if subject is None:
+        raise HTTPException(status_code=404, detail="Subject not found")
+    return subject
 
 
 @app.get("/health")
