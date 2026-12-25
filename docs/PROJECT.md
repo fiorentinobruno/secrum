@@ -68,6 +68,12 @@ bot/            Node, separate service           (phase 5)
 
 Try alone for 15 minutes before asking, and ask for an explanation or a hint, not the code.
 
+Extended on 2026-12-19: day 1 now covers the whole subjects CRUD, so `GET /subjects/{id_subj}`, update and `DELETE` are part of it.
+
+## Day 2
+
+The whole activities CRUD, with the route tied to a subject. More activity endpoints stay open for later.
+
 ## Milestone
 
 Use it from the first day of classes, in March 2027. Until then, test it with last semester's material.
